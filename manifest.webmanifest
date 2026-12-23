@@ -1,0 +1,30 @@
+{
+ "name": "Ronda da RT",
+ "short_name": "Ronda da RT",
+ "description": "Jogo de treino para enfermeiros Responsáveis Técnicos. Ande pelo hospital e descubra o que está irregular.",
+ "lang": "pt-BR",
+ "id": "/ronda-da-rt/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0e5a68",
+ "theme_color": "#0a444f",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-mascara-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

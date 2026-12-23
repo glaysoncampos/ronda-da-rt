@@ -8,7 +8,14 @@
 <meta property="og:title" content="Ronda da RT">
 <meta property="og:description" content="Jogo de treino para enfermeiros Responsáveis Técnicos. Ande pelo hospital e descubra o que está irregular.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5a68'/%3E%3Cpath d='M26 12h12v14h14v12H38v14H26V38H12V26h14z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://glaysoncampos.github.io/ronda-da-rt/">
+<meta property="og:image" content="https://glaysoncampos.github.io/ronda-da-rt/icone-512.png">
+<meta name="theme-color" content="#0a444f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ronda da RT">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--fundo:#0e5a68;--papel:#fff;--tinta:#12323a;--suave:#48646b;--linha:#d5e3e4;--coral:#e8482b;--sol:#ffd45c;--ceu:#e6f5f4}
@@ -3839,7 +3846,7 @@ function mostrar(h){painel.innerHTML=h;painel.scrollTop=0;folha.hidden=false;jog
 function fechar(){folha.hidden=true;aberto=null;jogando=true;$('#baixo').hidden=false;$('#topo').hidden=false}
 function capa(){mostrar(`<h1>Ronda da RT</h1><p>Você é Helena Prado, responsável técnica do Hospital Boa Ronda. Ande pelos setores, confira <b>${TOTAL} pontos</b> e decida: está regular ou irregular? A cada ronda, os casos mudam.</p>
  <div class="nota"><b>No celular:</b> arraste o dedo para andar ou toque no chão.<br><b>No computador:</b> use as setas ou clique no chão.</div>
- <button class="acao" id="comecar">Começar a ronda</button><p class="peq">Versão 1.0, para teste. Pessoas, documentos e hospital fictícios. O conteúdo ainda não foi validado pela Fiscalização.</p>`)}
+ <button class="acao" id="comecar">Começar a ronda</button>${app.botao()}<p class="peq">Versão 1.1, para teste. Pessoas, documentos e hospital fictícios. O conteúdo ainda não foi validado pela Fiscalização.</p>`)}
 function abrir(p){aberto={p,etapa:1,ops:null,r:null};desenhar()}
 function desenhar(){const {p,etapa,r}=aberto;
  if(etapa===1) return mostrar(`<h2>${p.nome}</h2>${p.ver}${p.nota?`<p class="peq">${p.nota}</p>`:''}<b>Como está este ponto?</b><div class="ops dois"><button class="op" data-j="0">Regular</button><button class="op" data-j="1">Irregular</button></div>`);
@@ -3853,6 +3860,14 @@ function textoRelatorio(n,c,ir){const erros=PONTOS.filter(p=>!foiBem(p)),bons=PO
   ...(bons.length?['*ACERTEI*',...bons.map(p=>`- ${p.nome}: ${p.irregular?'irregular':'regular'}`),'']:[]),
   'Treino com casos fictícios. Não é documento oficial do Coren.'].join('\n')}
 let textoR='';
+/* ===== APLICATIVO: instalar na tela do celular e jogar sem internet ===== */
+const app=(()=>{let pedido=null;const dentro=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const html='<button class="op" id="instalar" style="text-align:center">Instalar no celular</button>';
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;const c=document.querySelector('#comecar');if(c&&!document.querySelector('#instalar'))c.insertAdjacentHTML('afterend',html)});
+ addEventListener('appinstalled',()=>{pedido=null;const b=document.querySelector('#instalar');if(b){b.disabled=true;b.textContent='Instalado! Procure o ícone Ronda da RT'}});
+ if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='127.0.0.1')navigator.serviceWorker.register('sw.js').catch(()=>{});
+ return{botao:()=>!dentro&&(pedido||ios)?html:'',async instalar(b){if(pedido){const p=pedido;pedido=null;p.prompt();const r=await p.userChoice;if(r.outcome!=='accepted')b.remove();return}
+  if(!document.querySelector('#passos'))b.insertAdjacentHTML('afterend','<div class="nota" id="passos"><b>No iPhone, pelo Safari:</b><br>1. Toque em Compartilhar (quadrado com a seta para cima).<br>2. Escolha Adicionar à Tela de Início.<br>3. Toque em Adicionar.</div>')}}})();
 function relatorio(){const n=PONTOS.filter(p=>feito[p.id].julgou).length,ir=PONTOS.filter(p=>p.irregular),c=ir.filter(p=>feito[p.id].agiu).length;tempo=Math.round((performance.now()-inicio)/1000);textoR=textoRelatorio(n,c,ir.length);
  const ordem=[...PONTOS.filter(p=>!foiBem(p)),...PONTOS.filter(foiBem)];
  mostrar(`<h2>Relatório da ronda</h2><div class="nota bom"><b>${n} de ${TOTAL}</b> pontos avaliados certo e <b>${c} de ${ir.length}</b> boas decisões. Tempo: ${Math.floor(tempo/60)} min ${tempo%60} s.</div>
@@ -3868,6 +3883,7 @@ painel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.
  if(b.dataset.c){aberto.r=+b.dataset.c;feito[aberto.p.id].agiu=aberto.r===0;som[aberto.r===0?'certo':'errado']();return desenhar()}
  if(b.id==='voltar'){const p=aberto.p,f=feito[p.id],fimR=()=>{if(PONTOS.every(q=>feito[q.id]))setTimeout(relatorio,500)};fechar();marcar();if(p.efeito)mundo.cena(p,f.agiu,fimR);else fimR();return}
  if(b.id==='sair')return sair();
+ if(b.id==='instalar')return app.instalar(b);
  if(b.id==='copiar')return copiar(b);
  if(b.id==='denovo'||b.id==='reabrir'){if(parado){parado=false;mundo.acordar()}feito={};sortear();marcar();mundo.recomecar();capa()}});
 function marcar(){$('#cont').textContent=Object.keys(feito).length+' de '+TOTAL;mundo&&mundo.marcar()}
