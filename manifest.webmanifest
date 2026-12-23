@@ -3,7 +3,6 @@
  "short_name": "Ronda da RT",
  "description": "Jogo de treino para enfermeiros Responsáveis Técnicos. Ande pelo hospital e descubra o que está irregular.",
  "lang": "pt-BR",
- "id": "/ronda-da-rt/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
