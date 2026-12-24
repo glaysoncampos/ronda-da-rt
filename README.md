@@ -4,7 +4,7 @@ Jogo 3D de treino para enfermeiros Responsáveis Técnicos. O jogador anda por u
 
 **Jogar:** https://glaysoncampos.github.io/ronda-da-rt/
 
-- Versão 1.1, em teste. Pode ser instalada no celular e abre sem internet. O conteúdo ainda não foi validado pela Fiscalização.
+- Versão 1.2, em teste. Pode ser instalada no celular e abre sem internet. O conteúdo ainda não foi validado pela Fiscalização.
 - Base: Resolução Cofen 782/2025 e Resolução Cofen 661/2021.
 - Pessoas, documentos e hospital são fictícios.
 - O jogo não coleta nem envia dados.

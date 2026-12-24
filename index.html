@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:2px;box-shadow:
 #topo b{display:block;font-size:17px}
 #topo #som{pointer-events:auto;background:#0a444fe6;color:#fff;border:0;border-radius:14px;min-height:46px;padding:7px 12px;font-weight:700;font-size:14px}
 #lugar{position:fixed;top:78px;left:0;right:0;text-align:center;color:#fff;font:700 24px "Baloo 2","Trebuchet MS",sans-serif;text-shadow:0 2px 8px #04222a;pointer-events:none;transition:opacity .5s;opacity:0;z-index:2}
-#baixo{position:fixed;inset:auto 14px 18px;display:flex;justify-content:flex-end;gap:10px;align-items:flex-end;z-index:3;pointer-events:none}
+#baixo{position:fixed;inset:auto 14px 68px;display:flex;justify-content:flex-end;gap:10px;align-items:flex-end;z-index:3;pointer-events:none}
 #baixo button{pointer-events:auto}
 .acao{background:var(--coral);color:#fff;border:0;border-radius:14px;min-height:52px;padding:10px 18px;font-weight:800;font-size:18px;box-shadow:0 4px 0 #a82c15}
 .acao:active{transform:translateY(3px);box-shadow:0 1px 0 #a82c15}
@@ -40,7 +40,7 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:2px;box-shadow:
 #joy{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:#ffffff38;border:2px solid #ffffff8c;z-index:3;pointer-events:none}
 #joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fff}
 #folha{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;background:#04222a8c}
-#painel{background:var(--papel);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px 22px;display:grid;gap:12px;align-content:start;-webkit-user-select:text;user-select:text}
+#painel{background:var(--papel);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px 70px;display:grid;gap:12px;align-content:start;-webkit-user-select:text;user-select:text}
 #painel h1{font-size:40px;font-weight:800}#painel h2{font-size:23px;font-weight:700}
 .peq{font-size:14px;color:var(--suave)}
 .ops{display:grid;gap:8px}.dois{grid-template-columns:1fr 1fr}
@@ -55,13 +55,13 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:2px;box-shadow:
 .mao{font-family:"Segoe Script","Bradley Hand",cursive;font-size:17px;text-align:center;margin-bottom:-14px;color:#24439a}
 .fala{background:var(--ceu);border-radius:4px 16px 16px 16px;padding:12px 14px}
 .lista{display:grid;gap:8px}.lista div{border-bottom:1px solid var(--linha);padding-bottom:8px}
-#legenda{position:fixed;left:14px;right:14px;bottom:22px;margin:auto;max-width:520px;background:#0a444ff2;color:#fff;border-radius:16px;padding:14px 16px;font-weight:700;font-size:17px;text-align:center;z-index:4;pointer-events:none}
+#legenda{position:fixed;left:14px;right:14px;bottom:68px;margin:auto;max-width:520px;background:#0a444ff2;color:#fff;border-radius:16px;padding:14px 16px;font-weight:700;font-size:17px;text-align:center;z-index:4;pointer-events:none}
 #legenda.ruim{background:#7d2233f5}#legenda small{display:block;font-weight:600;font-size:14px;margin-top:4px}
 #balao{position:fixed;left:0;top:0;max-width:210px;background:#fff;color:var(--tinta);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px;line-height:1.25;z-index:4;pointer-events:none;box-shadow:0 4px 14px #04222a59}
 .op.zap{display:flex;align-items:center;justify-content:center;background:#0b7a4b;border-color:#0b7a4b;color:#fff;text-align:center}.op.zap:hover{border-color:var(--tinta)}
 #texto{width:100%;height:170px;margin-top:10px;font:14px/1.4 inherit;border:1px solid var(--linha);border-radius:10px;padding:10px;-webkit-user-select:text;user-select:text}
 .marca{display:inline-block;font-size:13px;font-weight:800;border-radius:8px;padding:1px 9px;margin-bottom:3px}.marca.ok{background:#dff4e8;color:#14613c}.marca.rever{background:#fde6e9;color:#8c1f33}
-@media(min-width:760px){#folha{align-items:center}#painel{border-radius:22px}}
+@media(min-width:760px){#folha{align-items:center}#painel{border-radius:22px;padding-bottom:22px}}
 </style>
 </head>
 <body>
@@ -3846,7 +3846,7 @@ function mostrar(h){painel.innerHTML=h;painel.scrollTop=0;folha.hidden=false;jog
 function fechar(){folha.hidden=true;aberto=null;jogando=true;$('#baixo').hidden=false;$('#topo').hidden=false}
 function capa(){mostrar(`<h1>Ronda da RT</h1><p>Você é Helena Prado, responsável técnica do Hospital Boa Ronda. Ande pelos setores, confira <b>${TOTAL} pontos</b> e decida: está regular ou irregular? A cada ronda, os casos mudam.</p>
  <div class="nota"><b>No celular:</b> arraste o dedo para andar ou toque no chão.<br><b>No computador:</b> use as setas ou clique no chão.</div>
- <button class="acao" id="comecar">Começar a ronda</button>${app.botao()}<p class="peq">Versão 1.1, para teste. Pessoas, documentos e hospital fictícios. O conteúdo ainda não foi validado pela Fiscalização.</p>`)}
+ <button class="acao" id="comecar">Começar a ronda</button>${app.botao()}<p class="peq">Versão 1.2, para teste. Pessoas, documentos e hospital fictícios. O conteúdo ainda não foi validado pela Fiscalização.</p>`)}
 function abrir(p){aberto={p,etapa:1,ops:null,r:null};desenhar()}
 function desenhar(){const {p,etapa,r}=aberto;
  if(etapa===1) return mostrar(`<h2>${p.nome}</h2>${p.ver}${p.nota?`<p class="peq">${p.nota}</p>`:''}<b>Como está este ponto?</b><div class="ops dois"><button class="op" data-j="0">Regular</button><button class="op" data-j="1">Irregular</button></div>`);
