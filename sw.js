@@ -1,6 +1,6 @@
 /* Ronda da RT: guarda o jogo no celular para abrir sem internet.
    Com internet, busca a versão nova; sem internet ou com rede lenta, usa a guardada. */
-const CAIXA = 'ronda-da-rt-v1.2';
+const CAIXA = 'ronda-da-rt-v1.3';
 const ARQUIVOS = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CAIXA).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('ronda-da-rt-') && n !== CAIXA).map(n => caches.delete(n)))).then(() => self.clients.claim())));
